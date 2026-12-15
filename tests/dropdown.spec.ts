@@ -1,15 +1,16 @@
-
 import { test, expect } from '@playwright/test';
 import { loginBeforeEach } from '../hooks/sauce-demo.hooks';
-import { getProductNames, getProductPrices } from '../utils/product-utils';
+import { InventoryPage } from '../pages/inventory.page';
 
 test.beforeEach(loginBeforeEach);
 
 test('Verify products are sorted by name A to Z', async ({ page }) => {
 
-    await page.locator('[data-test="product-sort-container"]').selectOption('az');
+    const inventoryPage = new InventoryPage(page);
 
-    const productNames = await getProductNames(page);
+    await inventoryPage.sortProducts('az');
+
+    const productNames = await inventoryPage.getProductNames();
 
     const sortedNames = [...productNames].sort((a, b) =>
         a.localeCompare(b)
@@ -20,9 +21,11 @@ test('Verify products are sorted by name A to Z', async ({ page }) => {
 
 test('Verify products are sorted by price low to high', async ({ page }) => {
 
-    await page.locator('[data-test="product-sort-container"]').selectOption('lohi');
+    const inventoryPage = new InventoryPage(page);
 
-    const productPrices = await getProductPrices(page);
+    await inventoryPage.sortProducts('lohi');
+
+    const productPrices = await inventoryPage.getProductPrices();
 
     const sortedPrices = [...productPrices].sort((a, b) => a - b);
 

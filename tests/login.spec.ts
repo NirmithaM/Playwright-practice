@@ -1,49 +1,35 @@
 import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/login.page';
 import { loginData } from '../test-data/login-data';
 
-test('Verify successful login', async ({ page }) => {
+test('Login with valid credentials', async ({ page }) => {
+    const loginPage = new LoginPage(page);
 
-    await page.goto('/');
+    await loginPage.open();
+    await loginPage.login(loginData.validUsername, loginData.validPassword);
 
-    await page.getByPlaceholder('Username').fill(loginData.validUsername);
-
-    await page.getByPlaceholder('Password').fill(loginData.validPassword);
-
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page).toHaveURL(/inventory.html/);
-
+    await expect(page).toHaveURL(/inventory\.html$/);
     await expect(page.locator('.title')).toHaveText('Products');
 });
 
+test('Login with invalid username', async ({ page }) => {
+    const loginPage = new LoginPage(page);
 
+    await loginPage.open();
+    await loginPage.login(loginData.invalidUsername, loginData.validPassword);
 
-
-test('Verify login with invalid username', async ({ page }) => {
-
-    await page.goto('/');
-
-    await page.getByPlaceholder('Username').fill(loginData.invalidUsername);
-
-    await page.getByPlaceholder('Password').fill(loginData.validPassword);
-
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page.locator('[data-test="error"]'))
-        .toContainText('Username and password do not match');
+    await expect(loginPage.errorMessage).toContainText(
+        'Username and password do not match'
+    );
 });
 
+test('Login with invalid password', async ({ page }) => {
+    const loginPage = new LoginPage(page);
 
-test('Verify login with invalid password', async ({ page }) => {
+    await loginPage.open();
+    await loginPage.login(loginData.validUsername, loginData.invalidPassword);
 
-    await page.goto('/');
-
-    await page.getByPlaceholder('Username').fill(loginData.validUsername);
-
-    await page.getByPlaceholder('Password').fill(loginData.invalidPassword);
-
-    await page.getByRole('button', { name: 'Login' }).click();
-
-    await expect(page.locator('[data-test="error"]'))
-        .toContainText('Username and password do not match');
+    await expect(loginPage.errorMessage).toContainText(
+        'Username and password do not match'
+    );
 });
