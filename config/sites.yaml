@@ -1,0 +1,16 @@
+#This keeps URLs out of page classes and step definitions.
+saucedemo:
+  baseUrl: https://www.saucedemo.com/
+  paths:
+    inventory: /inventory.html
+
+heroku:
+  baseUrl: https://the-internet.herokuapp.com/
+  paths:
+    home: /
+    checkboxes: /checkboxes
+    javascriptAlerts: /javascript_alerts
+    dynamicLoading: /dynamic_loading/{example}
+
+external:
+  exampleDomain: https://example.com/

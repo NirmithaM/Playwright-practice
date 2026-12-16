@@ -1,20 +1,35 @@
 import { type Locator, type Page } from '@playwright/test';
-
-export type ProductSortOption = 'az' | 'za' | 'lohi' | 'hilo';
+import {sauceSelectors, sauceProductData, type ProductSortKey } from '../config/runtime-config';
 
 export class InventoryPage {
     private readonly sortDropdown: Locator;
     private readonly productNames: Locator;
     private readonly productPrices: Locator;
 
+    readonly pageTitle: Locator;
+
     constructor(private readonly page: Page) {
-        this.sortDropdown = page.locator('[data-test="product-sort-container"]');
-        this.productNames = page.locator('.inventory_item_name');
-        this.productPrices = page.locator('.inventory_item_price');
+        this.sortDropdown = page.locator(
+            sauceSelectors.inventory.sortDropdown
+        );
+
+        this.productNames = page.locator(
+            sauceSelectors.inventory.productNames
+        );
+
+        this.productPrices = page.locator(
+            sauceSelectors.inventory.productPrices
+        );
+
+        this.pageTitle = page.locator(
+            sauceSelectors.inventory.pageTitle
+        );
     }
 
-    async sortProducts(option: ProductSortOption): Promise<void> {
-        await this.sortDropdown.selectOption(option);
+    async sortProducts(option: ProductSortKey): Promise<void> {
+        await this.sortDropdown.selectOption(
+            sauceProductData.sortOptions[option]
+        );
     }
 
     async getProductNames(): Promise<string[]> {
@@ -22,8 +37,10 @@ export class InventoryPage {
     }
 
     async getProductPrices(): Promise<number[]> {
-        const prices = await this.productPrices.allTextContents();
+        const priceTexts = await this.productPrices.allTextContents();
 
-        return prices.map(price => Number(price.replace('$', '')));
+        return priceTexts.map(price =>
+            Number(price.replace('$', ''))
+        );
     }
 }

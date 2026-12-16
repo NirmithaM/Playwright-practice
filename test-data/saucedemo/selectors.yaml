@@ -1,0 +1,11 @@
+login:
+  usernamePlaceholder: Username
+  passwordPlaceholder: Password
+  loginButtonName: Login
+  errorMessage: '[data-test="error"]'
+
+inventory:
+  pageTitle: .title
+  sortDropdown: '[data-test="product-sort-container"]'
+  productNames: .inventory_item_name
+  productPrices: .inventory_item_price

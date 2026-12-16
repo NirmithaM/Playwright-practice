@@ -1,0 +1,14 @@
+validLogin:
+  username: standard_user
+  password: secret_sauce
+
+invalidUsername:
+  username: wronguser
+  password: secret_sauce
+
+invalidPassword:
+  username: standard_user
+  password: wrongpassword
+
+expectedError: Username and password do not match
+expectedProductsTitle: Products

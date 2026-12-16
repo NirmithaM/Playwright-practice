@@ -1,0 +1,11 @@
+checkboxes: 'input[type="checkbox"]'
+
+javascriptAlerts:
+  alertButtonName: Click for JS Alert
+  confirmButtonName: Click for JS Confirm
+  promptButtonName: Click for JS Prompt
+  result: '#result'
+
+dynamicLoading:
+  startButtonName: Start
+  finishText: '#finish h4'

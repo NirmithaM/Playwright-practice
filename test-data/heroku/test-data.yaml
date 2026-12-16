@@ -1,0 +1,29 @@
+checkboxes:
+  firstIndex: 0
+  secondIndex: 1
+
+browserNavigation:
+  exampleDomainTitle: Example Domain
+  herokuHomeTitle: The Internet
+
+javascriptAlerts:
+  alert:
+    type: alert
+    message: I am a JS Alert
+    result: You successfully clicked an alert
+
+  confirm:
+    type: confirm
+    message: I am a JS Confirm
+    acceptResult: "You clicked: Ok"
+    dismissResult: "You clicked: Cancel"
+
+  prompt:
+    type: prompt
+    message: I am a JS prompt
+    inputText: Playwright Testing
+    result: "You entered: Playwright Testing"
+
+dynamicLoading:
+  expectedText: Hello World!
+  assertionTimeout: 15000
