@@ -12,14 +12,13 @@ export class PlaywrightWorld extends World {
     context!: BrowserContext;
     page!: Page;
 
-    dialogKey?: DialogKey;
-    dialogAction?: DialogAction;
-    dialogInfo?: DialogInfo;
+    dialogKey?: DialogKey;   //Identifies which dialog is being tested: alert, confirm or prompt.
+    dialogAction?: DialogAction; //Stores whether we accepted or dismissed the dialog.
+    dialogInfo?: DialogInfo;  //Stores the dialog type and message captured from the browser.
 
     constructor(options: IWorldOptions) {
         super(options);
     }
-
 }
 
 setWorldConstructor(PlaywrightWorld);

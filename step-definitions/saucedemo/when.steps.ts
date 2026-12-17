@@ -9,6 +9,7 @@ import {
     type ProductSortKey
 } from '../../config/runtime-config';
 
+//SauceDemo login page
 When(
     'I log in using {string} credentials',
     async function (this: PlaywrightWorld, credentialName: string) {
@@ -34,6 +35,7 @@ When(
     }
 );
 
+//SauceDemo Dropdown page
 When(
     'I sort products using the {string} option',
     async function (this: PlaywrightWorld, sortOption: string) {

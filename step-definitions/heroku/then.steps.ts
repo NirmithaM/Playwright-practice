@@ -2,48 +2,44 @@ import { Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 
 import { HerokuPage } from '../../pages/heroku.page';
-
 import type { PlaywrightWorld } from '../../support/custom-world';
-
 import {
     sites,
     herokuTestData
 } from '../../config/runtime-config';
 
-Then(
-    'the Example Domain page should be displayed',
-    async function (this: PlaywrightWorld) {
-
-        await expect(this.page).toHaveURL(
-            sites.external.exampleDomain
-        );
-
-        await expect(this.page).toHaveTitle(
-            herokuTestData.browserNavigation.exampleDomainTitle
-        );
-    }
-);
-
+//Browser navigation page
 Then(
     'the Heroku homepage should be displayed',
     async function (this: PlaywrightWorld) {
-
         await expect(this.page).toHaveURL(
             sites.heroku.baseUrl
         );
-
         await expect(this.page).toHaveTitle(
             herokuTestData.browserNavigation.herokuHomeTitle
         );
     }
 );
 
+//Browser navigation page
+Then(
+    'the Example Domain page should be displayed',
+    async function (this: PlaywrightWorld) {
+        await expect(this.page).toHaveURL(
+            sites.external.exampleDomain
+        );
+        await expect(this.page).toHaveTitle(
+            herokuTestData.browserNavigation.exampleDomainTitle
+        );
+    }
+);
+
+
+//Checkbox page
 Then(
     'the first checkbox should be checked and the second should be unchecked',
     async function (this: PlaywrightWorld) {
-
         const herokuPage = new HerokuPage(this.page);
-
         await expect(
             herokuPage.getCheckbox(
                 herokuTestData.checkboxes.firstIndex
@@ -58,6 +54,7 @@ Then(
     }
 );
 
+//JavaScript alerts page
 Then(
     'the JavaScript dialog details and result should match the YAML data',
     async function (this: PlaywrightWorld) {
@@ -99,6 +96,7 @@ Then(
     }
 );
 
+//Dynamic loading page
 Then(
     'the dynamic loading message should be displayed',
     async function (this: PlaywrightWorld) {
