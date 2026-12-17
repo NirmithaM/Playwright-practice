@@ -5,8 +5,11 @@ import { HerokuPage } from '../../pages/heroku.page';
 import type { PlaywrightWorld } from '../../support/custom-world';
 import {
     sites,
-    herokuTestData
+    herokuTestData,
+    type RadioColorKey,
+    type RadioSportKey
 } from '../../config/runtime-config';
+
 
 //Browser navigation page
 Then(
@@ -20,7 +23,6 @@ Then(
         );
     }
 );
-
 //Browser navigation page
 Then(
     'the Example Domain page should be displayed',
@@ -108,6 +110,168 @@ Then(
             {
                 timeout: herokuTestData.dynamicLoading.assertionTimeout
             }
+        );
+    }
+);
+
+
+
+//Dynamic controls page
+// Checkbox validations
+Then('the checkbox should be removed with the expected message',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        const timeout = herokuTestData.dynamicControls.assertionTimeout;
+
+        await expect(herokuPage.dynamicCheckbox).toHaveCount(0, {
+            timeout
+        });
+
+        await expect(herokuPage.dynamicCheckboxMessage).toHaveText(
+            herokuTestData.dynamicControls.checkbox.removedMessage,
+            { timeout }
+        );
+
+        await expect(herokuPage.dynamicCheckboxActionButton).toHaveText(
+            herokuTestData.dynamicControls.checkbox.buttonAfterRemoveText
+        );
+    }
+);
+
+Then('the checkbox should be restored with the expected message',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        const timeout = herokuTestData.dynamicControls.assertionTimeout;
+
+        await expect(herokuPage.dynamicCheckbox).toBeVisible({
+            timeout
+        });
+
+        await expect(herokuPage.dynamicCheckboxMessage).toHaveText(
+            herokuTestData.dynamicControls.checkbox.addedMessage,
+            { timeout }
+        );
+
+        await expect(herokuPage.dynamicCheckboxActionButton).toHaveText(
+            herokuTestData.dynamicControls.checkbox.buttonAfterAddText
+        );
+    }
+);
+
+// Input field validations
+Then('the dynamic input field should be enabled with the expected message',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        const timeout = herokuTestData.dynamicControls.assertionTimeout;
+
+        await expect(herokuPage.dynamicInput).toBeEnabled({
+            timeout
+        });
+
+        await expect(herokuPage.dynamicInputMessage).toHaveText(
+            herokuTestData.dynamicControls.input.enabledMessage,
+            { timeout }
+        );
+
+        await expect(herokuPage.dynamicInputActionButton).toHaveText(
+            herokuTestData.dynamicControls.input.buttonAfterEnableText
+        );
+    }
+);
+
+Then('the dynamic input field should contain the configured text',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        await expect(herokuPage.dynamicInput).toHaveValue(
+            herokuTestData.dynamicControls.input.value
+        );
+    }
+);
+
+Then('the dynamic input field should be disabled with the expected message',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        const timeout = herokuTestData.dynamicControls.assertionTimeout;
+
+        await expect(herokuPage.dynamicInput).toBeDisabled({
+            timeout
+        });
+
+        await expect(herokuPage.dynamicInputMessage).toHaveText(
+            herokuTestData.dynamicControls.input.disabledMessage,
+            { timeout }
+        );
+
+        await expect(herokuPage.dynamicInputActionButton).toHaveText(
+            herokuTestData.dynamicControls.input.buttonAfterDisableText
+        );
+    }
+);
+
+
+//Radio buttons page
+Then(
+    'the {string} color should be selected and the default color should be deselected',
+    async function (this: PlaywrightWorld, color: string) {
+        const validColors: RadioColorKey[] = [
+            'red',
+            'blue',
+            'green'
+        ];
+
+        if (!validColors.includes(color as RadioColorKey)) {
+            throw new Error(`Invalid radio color: ${color}`);
+        }
+
+        const herokuPage = new HerokuPage(this.page);
+
+        const selectedColor = color as RadioColorKey;
+        const defaultColor = herokuTestData.radioButtons.initialColor;
+
+        await expect(
+            herokuPage.radioColors[selectedColor]
+        ).toBeChecked();
+
+        await expect(
+            herokuPage.radioColors[defaultColor]
+        ).not.toBeChecked();
+
+        await expect(herokuPage.radioResult).toHaveText(
+            herokuTestData.radioButtons.expectedColorResult
+        );
+    }
+);
+
+Then(
+    'the {string} sport should be selected and Hockey should be disabled',
+    async function (this: PlaywrightWorld, sport: string) {
+        const validSports: RadioSportKey[] = [
+            'football',
+            'tennis'
+        ];
+
+        if (!validSports.includes(sport as RadioSportKey)) {
+            throw new Error(`Invalid radio sport: ${sport}`);
+        }
+
+        const herokuPage = new HerokuPage(this.page);
+
+        const selectedSport = sport as RadioSportKey;
+
+        await expect(
+            herokuPage.radioSports[selectedSport]
+        ).toBeChecked();
+
+        await expect(
+            herokuPage.radioSports.tennis
+        ).not.toBeChecked();
+
+        await expect(
+            herokuPage.radioSports.hockey
+        ).toBeDisabled();
+
+        await expect(herokuPage.radioResult).toHaveText(
+            herokuTestData.radioButtons.expectedSportResult
         );
     }
 );

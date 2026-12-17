@@ -1,3 +1,4 @@
+
 checkboxes: 'input[type="checkbox"]'
 
 javascriptAlerts:
@@ -6,6 +7,31 @@ javascriptAlerts:
   promptButtonName: Click for JS Prompt
   result: '#result'
 
+
 dynamicLoading:
   startButtonName: Start
   finishText: '#finish h4'
+
+
+dynamicControls:
+  checkbox: '#checkbox-example #checkbox input[type="checkbox"], #checkbox-example input#checkbox'    #Checkbox input
+  checkboxActionButton: '#checkbox-example button'   #Remove/Add button
+  checkboxMessage: '#checkbox-example #message'      #Checkbox status message
+
+  input: '#input-example input[type="text"]'    #Text input field
+  inputActionButton: '#input-example button'    #Enable/Disable button
+  inputMessage: '#input-example #message'       #Input status message
+
+
+radioButtons:
+  colors:
+    red: '#red'
+    blue: '#blue'
+    green: '#green'
+
+  sports:
+    football: 'input[name="sport"][value="football"]'
+    tennis: 'input[name="sport"][value="tennis"]'
+    hockey: 'input[name="sport"][value="hockey"]'
+
+  result: '#result'

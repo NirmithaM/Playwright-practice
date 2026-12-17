@@ -15,6 +15,8 @@ export interface SitesConfig {
             checkboxes: string;
             javascriptAlerts: string;
             dynamicLoading: string;
+            dynamicControls: string;
+            radioButtons: string;
         };
     };
     external: {
@@ -65,6 +67,7 @@ export interface SauceDemoSelectors {
 
 export interface HerokuSelectors {
     checkboxes: string;
+
     javascriptAlerts: {
         alertButtonName: string;
         confirmButtonName: string;
@@ -75,6 +78,20 @@ export interface HerokuSelectors {
         startButtonName: string;
         finishText: string;
     };
+    dynamicControls: {
+        checkbox: string;
+        checkboxActionButton: string;
+        checkboxMessage: string;
+        input: string;
+        inputActionButton: string;
+        inputMessage: string;
+    };
+    radioButtons: {
+        colors: Record<RadioColorKey, string>;
+        sports: Record<RadioSportKey | 'hockey', string>;
+        result: string;
+};
+
 }
 
 export interface HerokuTestData {
@@ -109,7 +126,34 @@ export interface HerokuTestData {
         expectedText: string;
         assertionTimeout: number;
     };
+
+    dynamicControls: {
+        checkbox: {
+            removedMessage: string;
+            addedMessage: string;
+            buttonAfterRemoveText: string;
+            buttonAfterAddText: string;
+        };
+        input: {
+            enabledMessage: string;
+            disabledMessage: string;
+            buttonAfterEnableText: string;
+            buttonAfterDisableText: string;
+            value: string;
+        };
+        assertionTimeout: number;
+    };
+    radioButtons: {
+        initialColor: RadioColorKey;
+        expectedColorResult: string;
+        expectedSportResult: string;
+    };
+
 }
+
+export type RadioColorKey = 'red' | 'blue' | 'green';
+export type RadioSportKey = 'football' | 'tennis';
+
 
 export type DialogKey = keyof HerokuTestData['javascriptAlerts'];
 export type DialogAction = 'accept' | 'dismiss';

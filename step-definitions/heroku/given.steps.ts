@@ -39,3 +39,20 @@ Given(
     }
 );
 
+// Dynamic controls page
+Given(
+    'I am on the Heroku Dynamic Controls page',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        await herokuPage.openDynamicControlsPage();
+    }
+);
+
+// Radio buttons page
+Given('I am on the Heroku Radio Buttons page',
+    async function (this: PlaywrightWorld) {
+        const herokuPage = new HerokuPage(this.page);
+        await herokuPage.openRadioButtonsPage();
+    }
+);
+

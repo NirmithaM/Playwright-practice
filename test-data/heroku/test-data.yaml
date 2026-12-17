@@ -1,10 +1,15 @@
+#helps for asseting, the message that desplayed in the browser
+#This keeps the step definitions free from hardcoded test values.
+
 checkboxes:
   firstIndex: 0
   secondIndex: 1
 
+
 browserNavigation:
   exampleDomainTitle: Example Domain
   herokuHomeTitle: The Internet
+
 
 javascriptAlerts:
   alert:
@@ -24,6 +29,30 @@ javascriptAlerts:
     inputText: Playwright Testing
     result: "You entered: Playwright Testing"
 
+
 dynamicLoading:
   expectedText: Hello World!
   assertionTimeout: 15000
+
+
+dynamicControls:
+  checkbox:
+    removedMessage: "It's gone!"
+    addedMessage: "It's back!"
+    buttonAfterRemoveText: Add
+    buttonAfterAddText: Remove
+
+  input:
+    enabledMessage: "It's enabled!"
+    disabledMessage: "It's disabled!"
+    buttonAfterEnableText: Disable
+    buttonAfterDisableText: Enable
+    value: Playwright Dynamic Controls
+
+  assertionTimeout: 10000
+
+
+radioButtons:
+  initialColor: blue
+  expectedColorResult: "Color: green, Sport: none"
+  expectedSportResult: "Color: blue, Sport: football"

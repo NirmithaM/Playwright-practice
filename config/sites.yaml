@@ -11,6 +11,8 @@ heroku:
     checkboxes: /checkboxes
     javascriptAlerts: /javascript_alerts
     dynamicLoading: /dynamic_loading/{example}
+    dynamicControls: /dynamic_controls
+    radioButtons: /radio_buttons
 
 external:
   exampleDomain: https://example.com/
