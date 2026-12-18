@@ -1,3 +1,46 @@
+
 sortOptions:
   nameAscending: az
   priceLowToHigh: lohi
+
+productDetails:
+  backpack:
+    name: Sauce Labs Backpack
+    description: "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection."
+    price: "$29.99"
+
+#cart
+cartProducts:
+  backpack:
+    name: Sauce Labs Backpack
+    price: "$29.99"
+
+  bikeLight:
+    name: Sauce Labs Bike Light
+    price: "$9.99"
+
+expectedCartBadgeCounts:
+  oneProduct: "1"
+  twoProducts: "2"   
+  
+ 
+checkout:
+  informationPageTitle: "Checkout: Your Information"
+  overviewPageTitle: "Checkout: Overview"
+  
+  customer:
+    firstName: Test
+    lastName: User
+    postalCode: "12345"
+
+  emptyFirstNameError: "Error: First Name is required"
+
+  overview:
+    paymentInformation: "SauceCard #31337"
+    shippingInformation: "Free Pony Express Delivery!"
+    itemSubtotal: "Item total: $39.98"
+    tax: "Tax: $3.20"
+    total: "Total: $43.18"
+
+  confirmationHeader: "Thank you for your order!"
+  

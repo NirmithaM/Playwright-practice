@@ -42,13 +42,56 @@ export interface SauceLoginData {
     expectedProductsTitle: string;
 }
 
+//dropdown page
 export type ProductSortKey = 
    | 'nameAscending' 
    | 'priceLowToHigh';
+//cart page
+export type CartProductKey = 'backpack' | 'bikeLight';
+export type CartBadgeCountKey = 'oneProduct' | 'twoProducts';
+
 
 export interface SauceProductData {
     sortOptions: Record<ProductSortKey, string>;
+
+    productDetails: {
+        backpack: {
+            name: string;
+            description: string;
+            price: string;
+        };
+    };
+
+    cartProducts: Record<CartProductKey, {
+        name: string;
+        price: string;
+    }>;
+    expectedCartBadgeCounts: Record<CartBadgeCountKey, string>;
+
+    //Expected page headings and checkout test data
+    checkout: {
+        informationPageTitle: string;
+        overviewPageTitle: string;
+
+        customer: {
+            firstName: string;
+            lastName: string;
+            postalCode: string;
+        };
+
+        emptyFirstNameError: string;
+
+        overview: {
+            paymentInformation: string;
+            shippingInformation: string;
+            itemSubtotal: string;
+            tax: string;
+            total: string;
+        };
+        confirmationHeader: string;
+    };
 }
+
 
 export interface SauceDemoSelectors {
     login: {
@@ -62,9 +105,59 @@ export interface SauceDemoSelectors {
         sortDropdown: string;
         productNames: string;
         productPrices: string;
+        //cart
+        itemContainer: string;
+        addToCartButtonName: string;
     };
+    productDetails: {
+        name: string;
+        description: string;
+        price: string;
+        image: string;
+        addToCartButtonName: string;
+    };
+    cart: {
+        shoppingCartLink: string;
+        badge: string;
+        itemRows: string;
+        removeButtonName: string;
+        //checkout
+        checkoutButton: string
+    };
+     
+    //checkout
+    //Selectors for the customer information page
+    checkoutInformation: {
+        pageTitle: string;
+        firstName: string;
+        lastName: string;
+        postalCode: string;
+        continueButton: string;
+        errorMessage: string;
+    };
+    //Selectors for the order overview page
+    checkoutOverview: {
+        pageTitle: string;
+        itemRows: string;
+        itemNames: string;
+        itemPrices: string;  
+        paymentShippingValues: string;
+        itemSubtotal: string;
+        tax: string;
+        total: string;
+        finishButton: string;
+    };
+    checkoutComplete: {
+        confirmationHeader: string;
+        backHomeButton: string;
+    };
+
 }
 
+
+
+
+//heroku
 export interface HerokuSelectors {
     checkboxes: string;
 

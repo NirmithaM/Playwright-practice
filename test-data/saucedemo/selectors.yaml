@@ -9,3 +9,47 @@ inventory:
   sortDropdown: '[data-test="product-sort-container"]'
   productNames: .inventory_item_name
   productPrices: .inventory_item_price
+  #helps for cart
+  itemContainer: .inventory_item
+  addToCartButtonName: Add to cart
+
+
+productDetails:
+  name: .inventory_details_name
+  description: .inventory_details_desc
+  price: .inventory_details_price
+  image: .inventory_details_img
+  addToCartButtonName: Add to cart
+
+cart:
+  shoppingCartLink: '[data-test="shopping-cart-link"]'
+  badge: '[data-test="shopping-cart-badge"]'
+  itemRows: .cart_item
+  removeButtonName: Remove
+  #checkout
+  checkoutButton: '[data-test="checkout"]'
+
+#checkout
+checkoutInformation:
+  pageTitle: .title
+  firstName: '[data-test="firstName"]'
+  lastName: '[data-test="lastName"]'
+  postalCode: '[data-test="postalCode"]'
+  continueButton: '[data-test="continue"]'
+  errorMessage: '[data-test="error"]'
+
+checkoutOverview:
+  pageTitle: .title
+  itemRows: .cart_item
+  itemNames: .inventory_item_name
+  itemPrices: .inventory_item_price
+  paymentShippingValues: .summary_value_label
+  itemSubtotal: .summary_subtotal_label
+  tax: .summary_tax_label
+  total: .summary_total_label
+  finishButton: '[data-test="finish"]'
+
+checkoutComplete:
+  confirmationHeader: '[data-test="complete-header"]'
+  backHomeButton: '[data-test="back-to-products"]'
+  
